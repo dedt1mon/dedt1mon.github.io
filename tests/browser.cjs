@@ -735,12 +735,12 @@ async function closeTitle08Probe(target, label, {reduced=false, screenshot=false
   });
   await test('closeTitle08:document-title-four-routes-and-interactions',async()=>{
     await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:375,height:1000});
-    for(const route of ['/','/portfolio.html','/services.html','/404.html']){await page.goto(base+route,{waitUntil:'networkidle'});assert.equal(await page.title(),'DedTimon');assert.equal(await page.locator('title').count(),1);}
+    for(const route of ['/','/portfolio.html','/services.html','/404.html']){await page.goto(base+route,{waitUntil:'networkidle'});assert.equal(await page.title(),route==='/'?'Дед Тимон':'DedTimon');assert.equal(await page.locator('title').count(),1);}
     await load('/portfolio.html');await page.locator('#projectToolsToggle').click();await page.locator('#projectSearch').fill('СкрруджМакДак');assert.equal(await page.title(),'DedTimon');await page.keyboard.press('Escape');await page.locator('#work-76 .project-open').first().click();await page.locator('#portfolioModal').waitFor({state:'visible'});assert.equal(await page.title(),'DedTimon');await page.keyboard.press('Escape');await page.locator('#portfolioModal').waitFor({state:'hidden'});assert.equal(await page.title(),'DedTimon');await page.locator('#projectToolsToggle').click();await page.locator('#projectSearch').fill('');await page.locator('.category-nav a[href="#scenes-title"]').click();assert.equal(await page.title(),'DedTimon');assert.equal(await page.evaluate(()=>location.hash),'#scenes-title');
   });
   await test('closeTitle08:no-JS-document-title-four-routes',async()=>{
     const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce',viewport:{width:375,height:1000}});
-    try{const probe=await context.newPage();observeErrors(probe);for(const route of ['/','/portfolio.html','/services.html','/404.html']){await probe.goto(base+route);assert.equal(await probe.title(),'DedTimon');assert.equal(await probe.locator('title').count(),1);}}finally{await context.close()}
+    try{const probe=await context.newPage();observeErrors(probe);for(const route of ['/','/portfolio.html','/services.html','/404.html']){await probe.goto(base+route);assert.equal(await probe.title(),route==='/'?'Дед Тимон':'DedTimon');assert.equal(await probe.locator('title').count(),1);}}finally{await context.close()}
   });
 
   await test('closeTitle08:layout-seven-widths',async()=>{
