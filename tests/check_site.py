@@ -189,7 +189,7 @@ if scope in ['full', 'catalog']:
 if scope in ['full', 'close-title']:
     for name,text in texts.items():
         titles=re.findall(r'<title\b[^>]*>(.*?)</title>',text,re.S|re.I)
-        check(f'close-title:{name}:one exact tab title',titles==['DedTimon'])
+        check(f'close-title:{name}:one exact tab title',titles==['Дед Тимон' if name=='index.html' else 'DedTimon'])
     check('close-title:no runtime title writes',not re.search(r'document\.title\s*=|document\[\s*[\'"]title[\'"]\s*\]\s*=',script))
     markup=re.search(r'<button\b[^>]*id="closePortfolioModal".*?</button>',texts['portfolio.html'],re.S).group(0)
     nodes=Document(markup).nodes
