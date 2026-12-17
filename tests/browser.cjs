@@ -462,11 +462,18 @@ async function closeTitle08Probe(target, label, {reduced=false, screenshot=false
     await page.locator('#projectToolsToggle').click();await page.waitForTimeout(320);
     assert.equal(await page.locator('#projectToolsToggle').getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');
     await load('/services.html');assert.equal(await page.locator('.svc .text-link').count(),0);assert.equal(await page.locator('.svc > a.clickable-card').count(),9);
-    await page.waitForTimeout(1100);assert.equal(await page.locator('.svc').first().evaluate(e=>getComputedStyle(e).opacity),'1');
+    const waitForRevealEnd=async index=>page.waitForFunction(i=>{
+      const cards=document.querySelectorAll('.svc');
+      const card=i===0?cards[0]:cards[cards.length-1];
+      return !!card&&getComputedStyle(card).opacity==='1';
+    },index,{timeout:3000});
+    await waitForRevealEnd(0);
+    assert.equal(await page.locator('.svc').first().evaluate(e=>getComputedStyle(e).opacity),'1');
     const last=page.locator('.svc').last();await last.scrollIntoViewIfNeeded();await page.waitForTimeout(70);
     const reveal=await last.evaluate(e=>e.getAnimations().map(a=>a.effect.getTiming()));assert.ok(reveal.some(a=>a.duration===600&&a.delay===540&&a.easing==='ease'));
     assert.ok(await last.locator('img').evaluate(e=>e.getAnimations().some(a=>a.effect.getTiming().duration===500)));
-    await page.waitForTimeout(1100);assert.equal(await last.evaluate(e=>getComputedStyle(e).opacity),'1');
+    await waitForRevealEnd(-1);
+    assert.equal(await last.evaluate(e=>getComputedStyle(e).opacity),'1');
     await page.mouse.move(400,200);await page.waitForTimeout(100);await page.mouse.move(420,220);assert.ok(await page.locator('.blue-particle').count()>0);
     const lifetimes=await page.locator('.blue-particle').evaluateAll(es=>es.flatMap(e=>e.getAnimations().map(a=>a.effect.getTiming())));
     assert.ok(lifetimes.length>0&&lifetimes.every(t=>Math.abs(t.duration-28*1000/60)<.001&&t.iterations===1),'Original particles remain finite, 28 frames at 60Hz');
