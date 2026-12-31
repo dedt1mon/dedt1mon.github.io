@@ -120,16 +120,16 @@ if scope in ['full', 'content']:
     projects=manifest['projects']
     cards=[d for _,d in pages['portfolio.html'].nodes if 'portfolio-card' in d.get('class','').split()]
     summaries=ContentDocument(texts['portfolio.html']).cards
-    check('content:114 individual projects', len(projects)==len(cards)==114 and len({p['id'] for p in projects})==114)
+    check('content:117 individual projects', len(projects)==len(cards)==117 and len({p['id'] for p in projects})==117)
     check('content:project descriptions removed',all('description' not in p for p in projects) and not re.search(r'data-description|project-summary|portfolio-full-description|projectDescription',texts['portfolio.html']+css))
     by_id={c['id']:c for c in cards}
     for project in projects:
         card=by_id.get(project['id'],{})
         check(f'content:{project["id"]}:manifest/card/native descriptions absent','description' not in project and 'data-description' not in card and not ''.join(summaries.get(project['id'],[])).strip())
         check(f'content:{project["id"]}:title and media unchanged',card.get('data-title')==project['title'] and json.loads(card.get('data-media','[]'))==project['media'])
-    check('content:272 media preserved',sum(len(p['media']) for p in projects)==manifest['media_count']==272)
+    check('content:277 media preserved',sum(len(p['media']) for p in projects)==manifest['media_count']==277)
     media_digest=hashlib.sha256(json.dumps([(p['id'],p['media']) for p in sorted(projects,key=lambda p:p['id'])],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    check('content:media fingerprint at November 2026 update',media_digest=='a924e001d2a105e160a0b8e66e2ddeb22c6f5d884b6753c34892920112425e8c')
+    check('content:media fingerprint at December 2026 update',media_digest=='79b5977e9aa31dbb0e81536ab2a790f9e8062c13a5b5305342a32d5993a239b4')
     policy_texts=[]
     expected_headings=['Просмотр сайта и поиск','Cookies, хранилище и аналитика','Изображения, видео и шрифты','Хостинг GitHub Pages','Внешние ссылки','Вопросы о конфиденциальности']
     for name,doc in pages.items():
@@ -147,25 +147,25 @@ if scope in ['full', 'content']:
 
 # Catalog-only checks retain all default CI gates and do not replay content/privacy locally.
 if scope in ['full', 'catalog']:
-    catalog_expected = {'baseline': 'owner-requested-2026-11-25', 'ids': ['logos-title', 'motion-title', 'characters-title', 'presentations-title', 'websites-title', 'scenes-title'], 'labels': ['Логотипы', 'Моушн-дизайн', '3D-персонажи', 'Презентации', 'Сайты', '3D-сцены и предметы'], 'order': {'logos-title': ['work-114', 'work-113', 'work-100', 'work-99', 'work-98', 'work-97', 'work-96', 'work-95', 'work-94', 'work-01', 'work-93', 'work-02', 'work-03', 'work-04', 'work-75', 'work-05', 'work-76', 'work-06', 'work-07', 'work-08', 'work-09', 'work-10', 'work-11', 'work-12', 'work-13', 'work-14', 'work-15', 'work-16'], 'motion-title': ['work-78', 'work-77', 'work-17', 'work-74', 'work-18', 'work-27', 'work-19', 'work-20', 'work-21', 'work-22', 'work-23', 'work-24', 'work-25', 'work-26'], 'characters-title': ['work-82', 'work-81', 'work-80', 'work-79', 'work-28', 'work-29', 'work-30', 'work-31', 'work-32', 'work-33', 'work-34', 'work-35'], 'presentations-title': ['work-36', 'work-37', 'work-38'], 'websites-title': ['work-112', 'work-111', 'work-110', 'work-109', 'work-107', 'work-108', 'work-106', 'work-105', 'work-104', 'work-103', 'work-102', 'work-101', 'work-39', 'work-40', 'work-41'], 'scenes-title': ['work-90', 'work-89', 'work-88', 'work-91', 'work-87', 'work-86', 'work-92', 'work-85', 'work-84', 'work-83', 'work-42', 'work-43', 'work-44', 'work-45', 'work-46', 'work-47', 'work-48', 'work-51', 'work-49', 'work-50', 'work-52', 'work-53', 'work-54', 'work-55', 'work-56', 'work-57', 'work-58', 'work-59', 'work-60', 'work-61', 'work-62', 'work-63', 'work-64', 'work-65', 'work-66', 'work-67', 'work-68', 'work-69', 'work-70', 'work-71', 'work-72', 'work-73']}, 'manifest_digest': 'f29abddbbab77957a7e4e668be14c151156212a5ffe824e03b46937e8e4e470e', 'media_digest': 'a924e001d2a105e160a0b8e66e2ddeb22c6f5d884b6753c34892920112425e8c', 'immutable_media_digest': '444b8cbe72447168729a69b2a4298cc5ca794a66b4c361e7f4e42a40e2287222', 'nav_labels': ['Логотипы и графика', 'Моушн-дизайн', '3D-персонажи', 'Презентации', 'Сайты', '3D-сцены и предметы']}
+    catalog_expected = {'baseline': 'owner-requested-2026-12-31', 'ids': ['logos-title', 'motion-title', 'characters-title', 'presentations-title', 'websites-title', 'applications-title', 'scenes-title'], 'labels': ['Логотипы', 'Моушн-дизайн', '3D-персонажи', 'Презентации', 'Сайты', 'Приложения', '3D-сцены и предметы'], 'order': {'logos-title': ['work-117', 'work-114', 'work-113', 'work-100', 'work-99', 'work-98', 'work-97', 'work-96', 'work-95', 'work-94', 'work-01', 'work-93', 'work-02', 'work-03', 'work-04', 'work-75', 'work-05', 'work-76', 'work-06', 'work-07', 'work-08', 'work-09', 'work-10', 'work-11', 'work-12', 'work-13', 'work-14', 'work-15', 'work-16'], 'motion-title': ['work-78', 'work-77', 'work-17', 'work-74', 'work-18', 'work-27', 'work-19', 'work-20', 'work-21', 'work-22', 'work-23', 'work-24', 'work-25', 'work-26'], 'characters-title': ['work-116', 'work-82', 'work-81', 'work-80', 'work-79', 'work-28', 'work-29', 'work-30', 'work-31', 'work-32', 'work-33', 'work-34', 'work-35'], 'presentations-title': ['work-36', 'work-37', 'work-38'], 'websites-title': ['work-112', 'work-111', 'work-110', 'work-109', 'work-107', 'work-108', 'work-106', 'work-105', 'work-104', 'work-103', 'work-102', 'work-101', 'work-39', 'work-40', 'work-41'], 'applications-title': ['work-115'], 'scenes-title': ['work-90', 'work-89', 'work-88', 'work-91', 'work-87', 'work-86', 'work-92', 'work-85', 'work-84', 'work-83', 'work-42', 'work-43', 'work-44', 'work-45', 'work-46', 'work-47', 'work-48', 'work-51', 'work-49', 'work-50', 'work-52', 'work-53', 'work-54', 'work-55', 'work-56', 'work-57', 'work-58', 'work-59', 'work-60', 'work-61', 'work-62', 'work-63', 'work-64', 'work-65', 'work-66', 'work-67', 'work-68', 'work-69', 'work-70', 'work-71', 'work-72', 'work-73']}, 'manifest_digest': '339c63676226354237b82a2f93441b2fbbe0119b957178e35872efe2a094791b', 'media_digest': '79b5977e9aa31dbb0e81536ab2a790f9e8062c13a5b5305342a32d5993a239b4', 'immutable_media_digest': 'd8796cbdd067a545e9f4da016c65cb4249466889b4b0c914ae33596e0354569f', 'nav_labels': ['Логотипы и графика', 'Моушн-дизайн', '3D-персонажи', 'Презентации', 'Сайты', 'Приложения', '3D-сцены и предметы']}
     catalog_manifest=json.loads((ROOT/'docs/content-manifest.json').read_text(encoding='utf-8'))
     projects=catalog_manifest['projects']
     ordered=sorted(projects,key=lambda p:p['id'])
     canonical=lambda value:hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    check('catalog:114 projects and272 media',len(projects)==catalog_manifest['published_project_count']==114 and sum(len(p['media']) for p in projects)==catalog_manifest['media_count']==272)
-    check('catalog:only accepted November 2026 metadata',canonical(ordered)==catalog_expected['manifest_digest'])
+    check('catalog:117 projects and 277 media',len(projects)==catalog_manifest['published_project_count']==117 and sum(len(p['media']) for p in projects)==catalog_manifest['media_count']==277)
+    check('catalog:only accepted December 2026 metadata',canonical(ordered)==catalog_expected['manifest_digest'])
     check('catalog:all media paths type preview and covers immutable',canonical([(p['id'],p['cover'],[{k:x[k] for k in ['src','type','preview']} for x in p['media']])for p in ordered])==catalog_expected['immutable_media_digest'])
     check('catalog:software metadata removed',all('tech' not in p for p in projects))
     section_cards={};category=None
     for tag,d in pages['portfolio.html'].nodes:
         if 'portfolio-category-section' in d.get('class','').split():category=d.get('aria-labelledby');section_cards[category]=[]
         if 'portfolio-card' in d.get('class','').split():section_cards.setdefault(category,[]).append(d['id'])
-    check('catalog:exact six nonempty original sections',list(section_cards)==catalog_expected['ids'] and all(section_cards.values()))
+    check('catalog:seven nonempty portfolio sections',list(section_cards)==catalog_expected['ids'] and all(section_cards.values()))
     check('catalog:date-descending stable original tie order',section_cards==catalog_expected['order'])
     check('catalog:manifest normalizes to accepted section/date order',[p['id'] for category in catalog_expected['ids'] for p in sorted([p for p in projects if p['category']==category],key=lambda p:datetime.strptime(p['date'],'%d.%m.%Y'),reverse=True)]==[i for ids in catalog_expected['order'].values() for i in ids])
     check('catalog:valid real calendar dates',all(re.fullmatch(r'\d{2}\.\d{2}\.\d{4}',p['date']) and datetime.strptime(p['date'],'%d.%m.%Y') for p in projects))
     headings=[unescape(re.search(r'<h2\b[^>]*id="'+i+r'"[^>]*>(.*?)</h2>',texts['portfolio.html']).group(1)) for i in catalog_expected['ids']]
-    check('catalog:original category names retained',headings==catalog_expected['labels'])
+    check('catalog:category names match portfolio',headings==catalog_expected['labels'])
     nav=re.search(r'<nav\b[^>]*class="category-nav"[^>]*>(.*?)</nav>',texts['portfolio.html'],re.S).group(1)
     navlinks=re.findall(r'<a\b[^>]*href="#([^"]+)"[^>]*>(.*?)</a>',nav,re.S)
     check('catalog:anchor navigation retained',[(target,text.strip()) for target,text in navlinks]==list(zip(catalog_expected['ids'],catalog_expected['nav_labels'])))
@@ -270,8 +270,8 @@ for name,doc in pages.items():
 
 cards=[d for _,d in pages['portfolio.html'].nodes if 'portfolio-card' in d.get('class','').split()]
 manifest=json.loads((ROOT/'docs/content-manifest.json').read_text(encoding='utf-8'))
-check('114 substantive projects retained',len(cards)==114==manifest['published_project_count'])
-check('all manifest media retained',sum(len(json.loads(c['data-media'])) for c in cards)==manifest['media_count']==272)
+check('117 substantive projects retained',len(cards)==117==manifest['published_project_count'])
+check('all manifest media retained',sum(len(json.loads(c['data-media'])) for c in cards)==manifest['media_count']==277)
 check('project descriptions absent',all('data-description' not in c for c in cards) and all('description' not in p for p in manifest['projects']))
 check('all original media represented', {m['src'] for p in manifest['projects'] for m in p['media']}==media_refs)
 check('no deleted contact icons',not any((ROOT/'img/index'/name).exists() for name in ['VK.png','Kwork.png']))
