@@ -2772,10 +2772,70 @@
       ],
       "cover": "/img/portfolio/logo/Kamaz.jpg",
       "category": "logos-title"
+    },
+    {
+      "id": "work-115",
+      "title": "BlockHarbor",
+      "original_title": "Приложение",
+      "date": "13.12.2026",
+      "media": [
+        {
+          "type": "image",
+          "src": "/img/portfolio/applications/blockharbor.webp",
+          "alt": "Игровая панель лаунчера BlockHarbor со сборкой KingdomWars",
+          "preview": "/img/optimized/dec26-blockharbor-320.webp"
+        },
+        {
+          "type": "video",
+          "src": "/img/portfolio/applications/blockharbor.mp4",
+          "alt": "BlockHarbor — создание сборки Minecraft и настройка лаунчера",
+          "preview": "/img/optimized/dec26-blockharbor-320.webp"
+        }
+      ],
+      "cover": "/img/portfolio/applications/blockharbor.webp",
+      "category": "applications-title"
+    },
+    {
+      "id": "work-116",
+      "title": "Няшка",
+      "original_title": "3D-персонаж",
+      "date": "23.12.2026",
+      "media": [
+        {
+          "type": "image",
+          "src": "/img/portfolio/3dperson/nyashka.webp",
+          "alt": "Няшка на круглой платформе на фоне вечернего города",
+          "preview": "/img/optimized/dec26-nyashka-320.webp"
+        },
+        {
+          "type": "video",
+          "src": "/img/portfolio/3dperson/nyashka.mp4",
+          "alt": "Няшка — анимация 3D-персонажа",
+          "preview": "/img/optimized/dec26-nyashka-320.webp"
+        }
+      ],
+      "cover": "/img/portfolio/3dperson/nyashka.webp",
+      "category": "characters-title"
+    },
+    {
+      "id": "work-117",
+      "title": "Полуночный ворон",
+      "original_title": "Логотип",
+      "date": "26.12.2026",
+      "media": [
+        {
+          "type": "image",
+          "src": "/img/portfolio/logo/midnight-raven.webp",
+          "alt": "Полуночный ворон — эмблема с вороном на фоне готического витража",
+          "preview": "/img/optimized/dec26-midnight-raven-320.webp"
+        }
+      ],
+      "cover": "/img/portfolio/logo/midnight-raven.webp",
+      "category": "logos-title"
     }
   ],
-  "source_project_count": 117,
-  "published_project_count": 114,
+  "source_project_count": 120,
+  "published_project_count": 117,
   "removed_empty_placeholders": 3,
-  "media_count": 272
+  "media_count": 277
 }
